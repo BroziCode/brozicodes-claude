@@ -5,7 +5,6 @@
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,17 +64,6 @@ test('Read: whole-file read of a big JS file becomes a skeleton', () => {
 
 test('Read: explicit offset/limit is never touched', () => {
   assert.strictEqual(hook('post-tool-rewriter.js', readEvent({ file_path: '/repo/big.js', offset: 10, limit: 50 }, bigJs)), '');
-});
-
-test('budget guard reads real usage from the transcript, ignores subagents, warns once', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brozi-test-'));
-  const tp = path.join(dir, 't.jsonl');
-  const usage = (n, side) => JSON.stringify({ type: 'assistant', isSidechain: side, message: { usage: { input_tokens: 10, cache_read_input_tokens: n, cache_creation_input_tokens: 0 } } });
-  fs.writeFileSync(tp, [usage(119_990, false), usage(5_000, true)].join('\n') + '\n');
-  const ev = { session_id: `test-${process.pid}-${Date.now()}`, transcript_path: tp };
-  const first = hook('token-budget-guard.js', ev);
-  assert.ok(first.includes('~120k'), first);
-  assert.strictEqual(hook('token-budget-guard.js', ev), '', 'second prompt should not re-warn');
 });
 
 console.log(`\n${failed ? '✗' : '✓'} ${passed} passed, ${failed} failed`);

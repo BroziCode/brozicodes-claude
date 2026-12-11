@@ -135,7 +135,6 @@ Agent({
 
 BroziCode installs hooks that run automatically:
 - **SessionStart** — injects a ~1K-token repo map (most-imported files); re-anchors you after compaction
-- **UserPromptSubmit** — warns once each at 50/70/90% of the context budget (real usage from the transcript)
 - **PostToolUse** `Bash|Read` — compresses big native outputs in place (digest / skeleton)
 - **PreCompact** — saves a snapshot (`.brozicode/snapshot-{session_id}.md`) to restore from
 

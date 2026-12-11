@@ -88,7 +88,7 @@ process.stdin.on('end', () => {
 
     // Measure what ACTUALLY entered context: the byte size of the tool response.
     // (~4 bytes/token heuristic.) This replaces the previous hardcoded fictional
-    // numbers so the budget guard and savings report reflect real consumption.
+    // numbers so the savings report reflects real consumption.
     const rawResp   = event?.tool_response ?? event?.tool_result ?? event?.output ?? event?.result;
     const respBytes = rawResp == null ? 0
       : (typeof rawResp === 'string' ? rawResp.length : JSON.stringify(rawResp).length);

@@ -80,7 +80,6 @@ BroziCode installs Claude Code hooks that activate automatically every session:
 |---|---|---|
 | SessionStart | session open | auto-configure `~/.claude/settings.json` on version change; init savings tracking; inject a ~1K-token repo map (imported files only) |
 | SessionStart (`compact`) | after compaction | re-anchor agent to its tools + point to snapshot |
-| UserPromptSubmit | each prompt | warn once at 50/70/90% of context budget, from real transcript usage |
 | PostToolUse | `Bash\|Read` | compress native output in place: Bash → noise filter / digest (full output spilled to a temp file); whole-file Read >400 lines → skeleton |
 | PreCompact | compaction | snapshot recent files + git diff → `.brozicode/snapshot-{id}.md` |
 
@@ -158,7 +157,7 @@ Claude delegates that task to `brozicode:brozicode` without any config change.
 
 ## Version
 
-**v0.12.0**
+**v0.12.1**
 
 ### Measuring
 
@@ -167,6 +166,9 @@ Claude delegates that task to `brozicode:brozicode` without any config change.
   on-without-caveman; reports billed tokens, cost and task pass rate. Costs real money; not in CI.
 
 ### Changelog
+
+**v0.12.1**
+- **Removed the context budget alert** — the UserPromptSubmit hook (`token-budget-guard.js`) injected "context is ~Nk tokens — /compact" into the prompt, which models misread as an instruction and acted on. `BROZICODE_TOKEN_BUDGET` is gone with it
 
 **v0.12.0**
 - **Compress, don't block** — removed the PreToolUse hard block on Read/Grep/Glob (2–3 wasted model steps per attempt). Native Bash/Read output is now compressed in place via PostToolUse `updatedToolOutput` (shapes verified against Claude Code 2.1.312)

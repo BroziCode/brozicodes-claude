@@ -36,7 +36,7 @@ brozicode-server v0.7.0
     bundle:   .../servers/brozicode/bundle.js (+ hooklib.js for hooks)
     hooks:    SessionStart → session-tracker.js init, session-start-repo-map.js
               SessionStart(compact) → post-compact-reanchor.js
-              UserPromptSubmit → session-tracker.js track, token-budget-guard.js
+              UserPromptSubmit → session-tracker.js track
               PostToolUse(^(Bash|Read)$) → post-tool-rewriter.js (compress)
               PostToolUse(^(Edit|Write|MultiEdit)$) → edit-batching-nudge.js
               PostToolUse(.*) → session-tracker.js track
